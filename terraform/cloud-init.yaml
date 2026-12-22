@@ -1,0 +1,20 @@
+#cloud-config
+# Runs once on first boot: updates the server and installs Nginx
+# so you can prove the server works from your browser.
+package_update: true
+package_upgrade: true
+packages:
+  - nginx
+write_files:
+  - path: /var/www/html/index.html
+    content: |
+      <!doctype html>
+      <html>
+        <head><title>Cloud Lab</title></head>
+        <body style="font-family:sans-serif;text-align:center;padding-top:15vh">
+          <h1>Cloud Infrastructure Lab</h1>
+          <p>Provisioned on Azure with Terraform and cloud-init.</p>
+        </body>
+      </html>
+runcmd:
+  - systemctl enable --now nginx

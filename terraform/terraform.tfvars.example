@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is git-ignored, so it never goes to GitHub.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+my_ip_cidr      = "102.0.0.1/32"
+# location      = "uksouth"
